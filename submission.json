@@ -1,0 +1,58 @@
+{
+ "team": "Mingyu Jeong",
+ "design": "Sparse QAT hybrid SNN and dual PoT filter bank",
+ "category": "one netlist: hardwired weights + flip-flops, no SRAM",
+ "rtl": [
+  "rtl/neat_decoder.v",
+  "rtl/neat_fb.v",
+  "rtl/neat_snn.v",
+  "rtl/neat_neuron.v",
+  "rtl/neat_hold.v",
+  "rtl/neat_clkgate.v"
+ ],
+ "clock_period_ns": 200,
+ "utilisation_pct": 20,
+ "pipeline": {
+  "train": "bash pipeline/run_pipeline.sh train {data_dir}",
+  "generate": "bash pipeline/run_pipeline.sh generate {session}"
+ },
+ "notes": "Shielded 10-root-ICG 2-level clock-gated dual asymmetric power-of-two filter banks (4-tap readout) and three sparsity-aware grid-8 QAT recurrent spiking groups with post-prune exact-raster directional readout. Adapts Apache-2.0 work from Hyper Grey, MASIHA, Akshobhya, smallwave, and J.d'Arc (Bo Chen).",
+ "sessions": {
+  "indy_20160622_01": {
+   "affine": {
+    "x": [
+     2.4460399e-05,
+     2.2721007e-05
+    ],
+    "y": [
+     1.5582434e-05,
+     -0.000105054976
+    ]
+   }
+  },
+  "indy_20160630_01": {
+   "affine": {
+    "x": [
+     6.5468995e-05,
+     -0.000132326256
+    ],
+    "y": [
+     4.3938188e-05,
+     -8.130434e-06
+    ]
+   }
+  },
+  "indy_20170131_02": {
+   "affine": {
+    "x": [
+     2.2825266e-05,
+     -0.000412545398
+    ],
+    "y": [
+     2.7344983e-05,
+     0.000483672098
+    ]
+   }
+  }
+ }
+}
